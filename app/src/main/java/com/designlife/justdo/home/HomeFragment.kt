@@ -64,7 +64,7 @@ import com.designlife.justdo.common.domain.entities.Todo
 import com.designlife.justdo.common.domain.repositories.appstore.AppStoreRepository
 import com.designlife.justdo.common.presentation.components.BottomSheet
 import com.designlife.justdo.common.presentation.components.ProgressBar
-import com.designlife.justdo.common.utils.AppServiceLocator
+//import com.designlife.justdo.common.utils.AppServiceLocator
 import com.designlife.justdo.common.utils.NavOptions
 import com.designlife.justdo.common.utils.constants.Constants
 import com.designlife.justdo.common.utils.entity.BottomNavItem
@@ -109,8 +109,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.util.Date
 import androidx.core.net.toUri
+import com.designlife.justdo.common.domain.repositories.CategoryRepository
+import com.designlife.justdo.common.domain.repositories.DeckRepository
+import com.designlife.justdo.common.domain.repositories.NoteRepository
+import com.designlife.justdo.common.domain.repositories.TodoRepository
 import com.designlife.justdo.common.presentation.components.TopPaddingComponent
 import com.designlife.justdo.common.presentation.components.appBackground
+import com.designlife.justdo_provider.SetworkProvider
+import kotlinx.coroutines.Job
+import org.koin.android.ext.android.inject
+import kotlin.time.Duration.Companion.milliseconds
 
 class HomeFragment : Fragment(), TaskListener {
 
@@ -120,13 +128,19 @@ class HomeFragment : Fragment(), TaskListener {
     private lateinit var dateListState: LazyListState
     private lateinit var todoListState: LazyListState
     private lateinit var scope: CoroutineScope
-    private lateinit var appStoreRepository: AppStoreRepository
-    private lateinit var softwareUpdateManager: SoftwareUpdateManager
 
     private lateinit var openFileLauncher: ActivityResultLauncher<Array<String>>
     private lateinit var createFileLauncher: ActivityResultLauncher<String>
 
 
+    private val todoRepository : TodoRepository by inject()
+    private val categoryRepository : CategoryRepository by inject()
+    private val noteRepository : NoteRepository by inject()
+    private val deckRepository : DeckRepository by inject()
+    private val setworkProvider : SetworkProvider by inject()
+    private val appStoreRepository : AppStoreRepository by inject()
+
+    private val softwareUpdateManager : SoftwareUpdateManager by inject()
     private val settingIcons: List<SettingItem> = initSettingIcons()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -136,15 +150,6 @@ class HomeFragment : Fragment(), TaskListener {
         val loadDatesUseCase = LoadIntialDatesUseCase(dateGenerator)
         val loadNextDatesUseCase = LoadNextDatesSetUseCase(dateGenerator)
         val loadPreviousDatesUseCase = LoadPreviousDatesSetUseCase(dateGenerator)
-        val todoRepository =
-            AppServiceLocator.provideTodoRepository(requireActivity().applicationContext)
-        val categoryRepository =
-            AppServiceLocator.provideCategoryRepository(requireActivity().applicationContext)
-        val noteRepository =
-            AppServiceLocator.provideNoteRepository(requireActivity().applicationContext)
-        val deckRepository =
-            AppServiceLocator.provideDeckRepository(requireActivity().applicationContext)
-        val setworkProvider = AppServiceLocator.provideSetworkProvider(requireContext())
         val factory = HomeViewModelFactory(
             setworkProvider,
             dateGenerator,
@@ -157,8 +162,6 @@ class HomeFragment : Fragment(), TaskListener {
             loadPreviousDatesUseCase
         )
         viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
-        appStoreRepository = AppServiceLocator.provideAppStoreRepository(requireContext())
-        softwareUpdateManager = AppServiceLocator.provideSoftwareUpdateManager(requireContext())
         onNotificationAvailable()
         onSetworkProviderInitialise()
         val settingFactory = SettingViewModelFactory(appStoreRepository)
@@ -175,6 +178,7 @@ class HomeFragment : Fragment(), TaskListener {
             }
             viewModel.onEvent(HomeEvents.OnProgressBarToggle(false))
         }
+        Log.i("_CRASHCHECK", "onCreate: loading all lists")
     }
 
     private fun onSetworkProviderInitialise() {
@@ -260,18 +264,15 @@ class HomeFragment : Fragment(), TaskListener {
     }
 
     private fun initialSlide() {
+        Log.i("_CRASHCHECK", "initialSlide: before call of list index")
+
         val dateList = viewModel.dateList.value
-        Log.i("DATE_SLIDE", "initialSlide: date list ${dateList.size}")
         val currentDate = viewModel.currentDate.value
-        Log.i("DATE_SLIDE", "initialSlide: current date : ${currentDate} :: date list ${dateList}")
         val computeIndex = dateList.indexOf(currentDate)
-        Log.i("DATE_SLIDE", "initialSlide: ${computeIndex}")
         scope.launch(Dispatchers.Main.immediate) {
             if (dateList.isNotEmpty()){
                 computeIndex.let { index ->
-                    Log.i("DATE_SLIDE", "initialSlide: computeIndex ${index}")
                     if (index != -1){
-                        Log.i("DATE_SLIDE", "initialSlide: ${computeIndex}")
                         viewModel.onEvent(HomeEvents.OnIndexSelected(index))
                         dateListState.scrollToItem(index)
                         viewModel.onEvent(HomeEvents.HighlightTodoByDate(index))
@@ -282,6 +283,7 @@ class HomeFragment : Fragment(), TaskListener {
                 scrollToRollItem(viewModel.todoIndex.value, todoListState)
             }
         }
+        Log.i("_CRASHCHECK", "initialSlide: during call of list index")
     }
 
     fun onUserProviderEvent(actionId: Int,taskId : Int) {
@@ -307,7 +309,7 @@ class HomeFragment : Fragment(), TaskListener {
         }
 
         if (actionId == -4){
-            Log.i("PROVIDER_FLOW", "onUserProviderEvent: actionId : ${actionId} taskId : ${taskId}")
+            Log.i("PROVIDER_FLOW", "onUserProviderEvent: actionId : $actionId taskId : $taskId")
         }
     }
 
@@ -338,20 +340,6 @@ class HomeFragment : Fragment(), TaskListener {
             }
         }
     }
-
-    suspend fun highlightToday() {
-        val date = viewModel.currentDate.value
-        val index = viewModel.dateList.value.indexOf(date)
-        if (index!=-1){
-            viewModel.onEvent(HomeEvents.OnIndexSelected(index))
-            dateListState.scrollToItem(index)
-            viewModel.onEvent(HomeEvents.HighlightTodoByDate(index))
-        }
-        if (viewModel.todoIndex.value != -1){
-            todoListState.scrollToItem(viewModel.todoIndex.value)
-        }
-    }
-
     @OptIn(
         ExperimentalMaterialApi::class, ExperimentalFoundationApi::class,
         ExperimentalAnimationApi::class, ExperimentalAnimationApi::class
@@ -362,9 +350,6 @@ class HomeFragment : Fragment(), TaskListener {
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
-                val legacyScroll = remember {
-                    mutableStateOf(true)
-                }
                 dateListState = rememberLazyListState()
                 scope = rememberCoroutineScope()
                 val selectedIndex = viewModel.selectedIndex.value
@@ -395,7 +380,7 @@ class HomeFragment : Fragment(), TaskListener {
                 val pickerListState = settingViewModel.pickerItemList.value
                 val loaderState = settingViewModel.loaderVisibility.value
                 val loaderStatus = settingViewModel.loaderStatus.value
-                val isDarkMode = SettingViewModel.Companion.darkModeStatus.value
+                val isDarkMode = SettingViewModel.darkModeStatus.value
                 todoListIE = viewModel.todoList.value
                 noteListIE = viewModel.noteList
                 deckListIE = viewModel.deckList
@@ -405,42 +390,30 @@ class HomeFragment : Fragment(), TaskListener {
                         initialSlide()
                     }catch (e : Exception){
                         e.printStackTrace()
-                        delay(200)
+                        delay(200.milliseconds)
                         initialSlide()
                     }
                 }
-
-                LaunchedEffect(legacyScroll.value) {
-                    try {
-                        scope.launch {
-                            delay(300)
-                            legacyScroll.value = false
-                            highlightToday()
-                        }
-                    }catch (e : Exception){
-                        e.printStackTrace()
-                    }
-                }
                 Box(
-                    modifier = Modifier.Companion.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     Box(
-                        modifier = Modifier.Companion
+                        modifier = Modifier
                             .fillMaxSize()
                             .alpha(if (viewModel.progressBarVisibility.value) 0.7F else 1F)
                             .blur(radius = if (viewModel.progressBarVisibility.value) 7.dp else 0.dp),
                         contentAlignment = Alignment.BottomEnd
                     ) {
                         Box(
-                            modifier = Modifier.Companion
+                            modifier = Modifier
                                 .fillMaxSize(),
-                            contentAlignment = Alignment.Companion.BottomEnd
+                            contentAlignment = Alignment.BottomEnd
                         ) {
                             Column(
-                                modifier = Modifier.Companion
+                                modifier = Modifier
                                     .fillMaxSize()
                                     .background(
-                                        brush = Brush.Companion.verticalGradient(
+                                        brush = Brush.verticalGradient(
                                             colors = if (viewType == ViewType.SETTING) listOf(
                                                 PrimaryBackgroundColor.value,
                                                 PrimaryBackgroundColor.value
@@ -457,10 +430,14 @@ class HomeFragment : Fragment(), TaskListener {
                                 TopPaddingComponent()
                                 AnimatedVisibility(visible = viewType != ViewType.SETTING) {
                                     HeaderComponent(
+                                        notificationCount = 121,
                                         onEventClick = {
-                                            scope.launch {
-                                                highlightToday()
-                                            }
+
+                                            findNavController().navigate(
+                                                resId = R.id.calendarFragment,
+                                                args = null,
+                                                navOptions = NavOptions.navOptionsFluidSlide
+                                            )
                                         },
                                         currentDate = Date(System.currentTimeMillis()),
                                         viewType = viewType,
@@ -474,11 +451,18 @@ class HomeFragment : Fragment(), TaskListener {
                                                 null,
                                                 NavOptions.navOptionStack
                                             )
+                                        },
+                                        onNotificationIconEvent = {
+                                            findNavController().navigate(
+                                                resId = R.id.archiveFragment,
+                                                args = null,
+                                                navOptions = NavOptions.navOptionStack
+                                            )
                                         }
                                     )
                                 }
                                 AnimatedVisibility(visible = viewType != ViewType.SETTING) {
-                                    Spacer(modifier = Modifier.Companion.height(if (searchToggle) 20.dp else 0.dp))
+                                    Spacer(modifier = Modifier.height(if (searchToggle) 20.dp else 0.dp))
                                 }
                                 AnimatedVisibility(visible = searchToggle) {
                                     SearchBarComponent(
@@ -492,7 +476,7 @@ class HomeFragment : Fragment(), TaskListener {
                                         }
                                     )
                                 }
-                                Spacer(modifier = Modifier.Companion.height(if (viewType == ViewType.TASK) 20.dp else 0.dp))
+                                Spacer(modifier = Modifier.height(if (viewType == ViewType.TASK) 20.dp else 0.dp))
                                 AnimatedVisibility(visible = viewType == ViewType.TASK) {
                                     DateComponent(
                                         listState = dateListState,
@@ -536,7 +520,7 @@ class HomeFragment : Fragment(), TaskListener {
                                     )
                                 }
                                 AnimatedVisibility(visible = viewType != ViewType.SETTING) {
-                                    Spacer(modifier = Modifier.Companion.height(20.dp))
+                                    Spacer(modifier = Modifier.height(20.dp))
                                 }
                                 AnimatedVisibility(visible = viewType != ViewType.SETTING) {
                                     CategoryComponent(
@@ -552,7 +536,7 @@ class HomeFragment : Fragment(), TaskListener {
                                     }
                                 }
                                 AnimatedVisibility(visible = viewType != ViewType.SETTING) {
-                                    Spacer(modifier = Modifier.Companion.height(20.dp))
+                                    Spacer(modifier = Modifier.height(20.dp))
                                 }
                                 AnimatedVisibility(
                                     visible = viewType == ViewType.TASK,
@@ -683,7 +667,7 @@ class HomeFragment : Fragment(), TaskListener {
                                             lifecycleScope.launch {
                                                 val fileName = "Setwork_${getFormattedTimestamp(System.currentTimeMillis())}.json"
                                                 settingViewModel.onEvent(SettingEvents.OnExportEvent)
-                                                delay(600)
+                                                delay(600.milliseconds)
                                                 if (settingViewModel.isExportReady.value){
                                                     settingViewModel.onEvent(SettingEvents.OnImportExportCompute(false))
                                                     createFileLauncher.launch(fileName)
@@ -742,10 +726,10 @@ class HomeFragment : Fragment(), TaskListener {
                             }
                         }
                         Box(
-                            modifier = Modifier.Companion
+                            modifier = Modifier
                                 .fillMaxSize()
                                 .padding(WindowInsets.navigationBars.asPaddingValues()),
-                            contentAlignment = Alignment.Companion.BottomEnd
+                            contentAlignment = Alignment.BottomEnd
                         ) {
                             BottomNavigationBar(
                                 items = navigationItems,
@@ -759,9 +743,9 @@ class HomeFragment : Fragment(), TaskListener {
                         }
                         if (viewType == ViewType.SETTING) {
                             Box(
-                                modifier = Modifier.Companion
+                                modifier = Modifier
                                     .fillMaxSize(),
-                                contentAlignment = Alignment.Companion.Center,
+                                contentAlignment = Alignment.Center,
                             ) {
                                 AnimatedVisibility(
                                     visible = pickerState,
@@ -802,7 +786,7 @@ class HomeFragment : Fragment(), TaskListener {
                             exit = scaleOut()
                         ) {
                             androidx.compose.material.FloatingActionButton(
-                                modifier = Modifier.Companion
+                                modifier = Modifier
                                     .padding(bottom = 115.dp, end = 20.dp)
                                     .wrapContentSize(),
                                 onClick = {
@@ -850,11 +834,6 @@ class HomeFragment : Fragment(), TaskListener {
         super.onResume()
         settingViewModel.onEvent(SettingEvents.OnLoaderToggle(false))
         viewModel.archiveTodos(viewModel.todoList.value)
-        if (::scope.isInitialized){
-            scope.launch {
-                highlightToday()
-            }
-        }
     }
 
     private fun navigateToTaskViewById(todoId: Int) {
@@ -1005,10 +984,10 @@ class HomeFragment : Fragment(), TaskListener {
     }
 
     companion object{
-        internal var todoListIE : List<Todo> = mutableListOf<Todo>()
-        internal var deckListIE : List<Deck> = mutableListOf<Deck>()
-        internal var noteListIE : List<Note> = mutableListOf<Note>()
-        internal var categoryListIE : List<Category> = mutableListOf<Category>()
+        internal var todoListIE : List<Todo> = mutableListOf()
+        internal var deckListIE : List<Deck> = mutableListOf()
+        internal var noteListIE : List<Note> = mutableListOf()
+        internal var categoryListIE : List<Category> = mutableListOf()
         internal var EXPORT_DATA : MutableStateFlow<String> = MutableStateFlow("")
     }
 }

@@ -47,8 +47,8 @@ fun TodoItemList(
         state = listState
     ) {
         items(
-            items = todoList,
-            key = { todo -> todo.date },
+            items = todoList.filter { !it.isArchive },
+            key = { todo -> todo.todoId },
             contentType = { todo -> todo.categoryId }
         ) { todo ->
             todo.let { item ->
