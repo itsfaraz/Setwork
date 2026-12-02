@@ -133,6 +133,9 @@ A note on the 100MB CursorWindow: the default SQLite cursor window in Android is
 ## Download
 
 [![GitHub Releases](https://img.shields.io/badge/Download-GitHub%20Releases-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/itsfaraz/Setwork/releases/tag/1.0.0)
+<p align="left">
+  <img src="https://ph-files.imgix.net/cb1ed39f-d9ed-4db0-8681-50b75522eaf8.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&h=80&w=80" alt="Setwork Logo" width="80" height="80">
+</p>
 
 **Distribution — coming soon:**
 [<img src="https://f-droid.org/badge/get-it-on.png"
