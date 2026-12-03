@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Card
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -34,12 +37,15 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.designlife.setwork.common.domain.calendar.IDateGenerator
 import com.designlife.setwork.common.presentation.components.rippleClickable
 import com.designlife.setwork.ui.theme.ButtonPrimary
+import com.designlife.setwork.ui.theme.DateComponent
+import com.designlife.setwork.ui.theme.LightComponent
 import com.designlife.setwork.ui.theme.TypographyColor
 import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.setwork.ui.theme.fontFamily
@@ -69,7 +75,7 @@ fun DateComponent(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Spacer(modifier = Modifier.width(12.dp))
@@ -164,48 +170,52 @@ fun DateItem(
 ) {
 
     val pair = IDateGenerator.getDayInfoFrom(date)
-    Column(
+    Card(
         modifier = Modifier
+            .wrapContentSize()
             .padding(horizontal = 8.dp)
-            .width(60.dp)
-            .height(76.dp)
-            .background(
-                color = if (isSelected) ButtonPrimary.value else UIComponentBackground.value,
-                shape = RoundedCornerShape(12)
-            )
             .dashedBorder(
                 strokeWidth = 1.dp,
                 color = if (isCurrent && !isSelected) ButtonPrimary.value else Color.Transparent,
                 cornerRadiusDp = 12.dp
-            )
-            .clip(RoundedCornerShape(12))
-            .rippleClickable {
-                onEventClick()
-            },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            ),
+        shape = RoundedCornerShape(12),
+        elevation = 14.dp
     ) {
-
-        Text(
-            text = "${pair.first}",
-            style = headerStyle.value.copy(
-                color = if (isCurrent && !isSelected) ButtonPrimary.value else if (isSelected) Color.White else TypographyColor.value,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp
+        Column(
+            modifier = Modifier
+                .width(52.dp)
+                .height(60.dp)
+                .background(
+                    color = if (isSelected) LightComponent else DateComponent
+                )
+                .clip(RoundedCornerShape(12))
+                .rippleClickable {
+                    onEventClick()
+                },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = "${pair.first}",
+                style = headerStyle.value.copy(
+                    color = if (isCurrent && !isSelected) ButtonPrimary.value else if (isSelected) Color.White else TypographyColor.value,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
             )
-        )
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-        Text(
-            text = pair.second,
-            style = headerStyle.value.copy(
-                color = if (isCurrent && !isSelected) ButtonPrimary.value else if (isSelected) Color.White else TypographyColor.value,
-                fontWeight = FontWeight.Medium,
-                fontSize = 12.sp
+            Text(
+                text = pair.second,
+                style = headerStyle.value.copy(
+                    color = if (isCurrent && !isSelected) ButtonPrimary.value else if (isSelected) Color.White else TypographyColor.value,
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 10.sp
+                )
             )
-        )
-
+        }
     }
 }
 
@@ -234,3 +244,20 @@ fun Modifier.dashedBorder(strokeWidth: Dp, color: Color, cornerRadiusDp: Dp) = c
         )
     }
 )
+
+@Preview
+@Composable
+fun DateComponentPreview(){
+    DateComponent(
+        listState = rememberLazyListState(),
+        currentDate = Date(System.currentTimeMillis()),
+        currentMonth = "March",
+        currentYear = "2027",
+        dateList = listOf(Date(System.currentTimeMillis()),Date(System.currentTimeMillis()+124340210),Date(System.currentTimeMillis()+392719729)),
+        onEventClick = {},
+        onChangeVisibleDate = {},
+        loadPreviousTrigger = {},
+        loadNextTrigger = {},
+        selectedIndex = 1
+    )
+}

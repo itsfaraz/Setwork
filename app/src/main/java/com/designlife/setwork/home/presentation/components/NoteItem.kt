@@ -63,7 +63,7 @@ fun NoteItem(
         .then(
             if (!hasCover) {
                 Modifier
-                    .padding(horizontal = 10.dp, vertical = noteListHeight.value)
+                    .padding(horizontal = 8.dp, vertical = noteListHeight.value)
                     .height(198.dp)
                     .shadow(
                         elevation = 7.dp,

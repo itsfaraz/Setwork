@@ -46,7 +46,7 @@ fun FolderItem(
                 color = if (isSelected) ButtonPrimary.value else UIComponentBackground.value,
                 shape = RoundedCornerShape(100)
             )
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 6.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -65,10 +65,10 @@ fun FolderItem(
             ) {}
             Text(
                 text = emoji,
-                fontSize = 10.sp
+                fontSize = 12.sp
             )
         }
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = (if (folderName.length > 14) "${
                 folderName.substring(

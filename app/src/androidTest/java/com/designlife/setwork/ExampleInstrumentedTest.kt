@@ -1,4 +1,4 @@
-package com.designlife.justdo
+package com.designlife.setwork
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

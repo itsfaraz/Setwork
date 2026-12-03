@@ -36,6 +36,7 @@ import com.designlife.setwork.R
 import com.designlife.setwork.common.utils.enums.ViewType
 import com.designlife.setwork.ui.theme.ButtonPrimary
 import com.designlife.setwork.ui.theme.ComponentBackground
+import com.designlife.setwork.ui.theme.HeaderComponentHome
 import com.designlife.setwork.ui.theme.Shapes
 import com.designlife.setwork.ui.theme.commonStyleSize
 import com.designlife.setwork.ui.theme.cutBottomRoundedCorners
@@ -58,7 +59,7 @@ fun HeaderComponent(
             .fillMaxWidth()
             .wrapContentHeight()
             .clip(Shapes.cutBottomRoundedCorners(15.dp))
-            .background(ComponentBackground.value),
+            .background(HeaderComponentHome.value),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {

@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +50,7 @@ import com.designlife.setwork.home.presentation.events.HomeEvents
 import com.designlife.setwork.home.presentation.viewmodel.HomeViewModel
 import com.designlife.setwork.home.presentation.viewmodel.HomeViewModelFactory
 import com.designlife.justdo_provider.SetworkProvider
+import com.designlife.setwork.ui.theme.PrimaryBackgroundColor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -150,7 +152,7 @@ class CalendarFragment : Fragment() {
                         initialSlide()
                     }
                 }
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                Box(modifier = Modifier.fillMaxSize().background(color = PrimaryBackgroundColor.value), contentAlignment = Alignment.TopCenter) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize(),

@@ -46,6 +46,7 @@ import com.designlife.setwork.ui.theme.ButtonPrimary
 import com.designlife.setwork.ui.theme.ComponentBackground
 import com.designlife.setwork.ui.theme.Shapes
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyColorPrimary
 import com.designlife.setwork.ui.theme.cutBottomRoundedCorners
 import com.designlife.setwork.ui.theme.fontFamily
 import java.text.SimpleDateFormat
@@ -104,13 +105,14 @@ fun CalendarHeaderComponent(
                     IconButton(modifier = Modifier.wrapContentSize().clip(CircleShape), onClick = {
                         onTodayEvent()
                     }) {
-                        Icon(modifier = Modifier.size(22.dp), painter = painterResource(R.drawable.ic_today), contentDescription = "App Icon", tint = ButtonPrimary.value)
+                        Icon(modifier = Modifier.size(22.dp), painter = painterResource(R.drawable.ic_today), contentDescription = "App Icon", tint = TypographyColorPrimary.value)
                     }
                 }
             }
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(2.dp))
             SelectedHeaderTitle(
-                viewType = viewType
+                viewType = viewType,
+                isCalendarHeader = true
             )
         }
         Spacer(modifier = Modifier.height(2.dp))
@@ -125,7 +127,7 @@ fun CalendarHeaderComponent(
             androidx.compose.material.Text(text = buildAnnotatedString {
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColor.value,
+                        color = TypographyColorPrimary.value,
                         fontSize = 10.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Light
@@ -136,7 +138,7 @@ fun CalendarHeaderComponent(
 
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColor.value,
+                        color = TypographyColorPrimary.value,
                         fontSize = 12.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Bold
@@ -147,7 +149,7 @@ fun CalendarHeaderComponent(
 
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColor.value,
+                        color = TypographyColorPrimary.value,
                         fontSize = 10.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Bold
@@ -194,7 +196,7 @@ fun CalendarHeaderComponent(
                 onChangeVisibleDate(date)
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         if (isLoading){
             Spacer(modifier = Modifier.height(4.dp))
             LinearProgressIndicator(
@@ -228,7 +230,7 @@ fun CalendarHeaderComponentPreview(){
         viewType = ViewType.CALENDAR,
         dateList = dateList,
         listState = dateListState,
-        selectedIndex = 1,
+        selectedIndex = 0,
         isLoading = true,
         currentDate = date,
         currentMonth = "",

@@ -9,19 +9,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.designlife.setwork.common.utils.enums.ViewType
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyColorPrimary
 
 @Composable
 fun SelectedHeaderTitle(
-    viewType: ViewType
+    viewType: ViewType,
+    isCalendarHeader : Boolean = false
 ) {
-    val typeList = listOf<String>("All Tasks", "All Notes", "All Decks", "Settings", "Calendar View")
+    val typeList = listOf<String>("All Tasks", "All Notes", "All Decks", "Settings", "Calendar")
     Row(
         modifier = Modifier
             .wrapContentWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start
     ) {
-        Text(text = getViewTypeText(viewType, typeList), color = TypographyColor.value)
+        Text(text = getViewTypeText(viewType, typeList), color = if (isCalendarHeader) TypographyColorPrimary.value else TypographyColor.value)
     }
 }
 

@@ -97,7 +97,10 @@ class NoteViewModel(
                 it.id == note.categoryId
             },
             coverImage = ImageConverter.getBitMapFromByteArray(note.coverImage),
-            isLoading = false,
+        )
+        delay(200)
+        _state.value = _state.value.copy(
+            isLoading = false
         )
     }
 

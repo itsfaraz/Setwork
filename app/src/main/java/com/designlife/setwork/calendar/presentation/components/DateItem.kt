@@ -12,6 +12,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.designlife.setwork.common.presentation.components.rippleClickable
 import com.designlife.setwork.ui.theme.ButtonPrimary
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyColorPrimary
 import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.setwork.ui.theme.headerStyle
 import java.util.Date
@@ -34,11 +36,11 @@ fun CalendarDateItem(
     Column(
         modifier = Modifier
             .padding(horizontal = 8.dp)
-            .width(48.dp)
-            .height(48.dp)
+            .width(36.dp)
+            .height(36.dp)
             .background(
                 color = if (isSelected || isCurrent) ButtonPrimary.value else UIComponentBackground.value,
-                shape = RoundedCornerShape(100)
+                shape = RoundedCornerShape(100),
             )
             .rippleClickable() {
                 onEventClick()

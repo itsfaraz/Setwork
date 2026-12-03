@@ -334,10 +334,7 @@ class HomeFragment : Fragment(), TaskListener {
             }
         }
     }
-    @OptIn(
-        ExperimentalMaterialApi::class, ExperimentalFoundationApi::class,
-        ExperimentalAnimationApi::class, ExperimentalAnimationApi::class
-    )
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
