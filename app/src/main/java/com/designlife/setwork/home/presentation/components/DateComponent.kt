@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -44,10 +43,9 @@ import androidx.compose.ui.unit.sp
 import com.designlife.setwork.common.domain.calendar.IDateGenerator
 import com.designlife.setwork.common.presentation.components.rippleClickable
 import com.designlife.setwork.ui.theme.ButtonPrimary
-import com.designlife.setwork.ui.theme.DateComponent
-import com.designlife.setwork.ui.theme.LightComponent
+import com.designlife.setwork.ui.theme.DateComponentHighlight
+import com.designlife.setwork.ui.theme.DateItemColor
 import com.designlife.setwork.ui.theme.TypographyColor
-import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.setwork.ui.theme.fontFamily
 import com.designlife.setwork.ui.theme.headerStyle
 import java.util.Date
@@ -187,7 +185,7 @@ fun DateItem(
                 .width(52.dp)
                 .height(60.dp)
                 .background(
-                    color = if (isSelected) LightComponent else DateComponent
+                    color = if (isSelected) DateComponentHighlight else DateItemColor.value
                 )
                 .clip(RoundedCornerShape(12))
                 .rippleClickable {

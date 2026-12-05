@@ -28,7 +28,10 @@ val LightPrimaryDark = Color(0xFF1A1B1B)
 val LightCustomGrey = Color(0xFFD9D9D9)
 val LightComponent = Color(0xFF0D2373)
 val LightUIComponent = Color(0xFFF3F3F3)
-val DateComponent = Color(0x1AF3F3F3)
+val DateComponentDark = Color(0xFF131212)
+val DateComponentLight = Color(0xFFD9DCE9)
+val DateComponentHighlight= Color(0xFF0D2373)
+
 val LightTypography = Color(0xFF0D2373)
 val LightTypographyPrimary = Color(0xFFD7D7D7)
 
@@ -77,6 +80,7 @@ var TypographyColor =  mutableStateOf(LightTypography)
 var TypographyColorDim =  mutableStateOf(LightTypographyDim)
 var IconColor =  mutableStateOf(LightIcon)
 var HeaderComponentHome = mutableStateOf(RegularComponent)
+var DateItemColor = mutableStateOf(DateComponentLight)
 
 
 val ColorPaletteItem1 = Color(0xFFFB9494)
@@ -117,4 +121,5 @@ fun updateSystemColor(isSystemInDarkMode : Boolean){
     TypographyColor.value = if (isSystemInDarkMode) DarkTypography else LightTypography
     TypographyColorDim.value = if (isSystemInDarkMode) DarkTypographyDim else LightTypographyDim
     IconColor.value = if (isSystemInDarkMode) LightIcon else DarkIcon
+    DateItemColor.value = if (isSystemInDarkMode) DateComponentDark else DateComponentLight
 }
