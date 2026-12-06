@@ -33,6 +33,8 @@ val CategoryComponentLight = Color(0xFFDBDEE9)
 val TaskComponentLight = Color(0xFFDBDEE9)
 val NoteComponentLight = Color(0xFFDBDEE9)
 
+val ComponentTransparent = Color(0x43E4EEF3)
+
 
 val DateComponentHighlight= Color(0xFF0D2373)
 
