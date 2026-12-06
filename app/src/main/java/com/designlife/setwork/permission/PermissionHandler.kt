@@ -21,6 +21,7 @@ object PermissionHandler {
 //    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 //    val storageReadAudioPermissionString = android.Manifest.permission.READ_MEDIA_AUDIO
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     fun checkAllPermissions(context: Context) : Boolean{
 //        val manageExternalStoragePermissionResult = context.checkCallingOrSelfPermission(manageExternalStoragePermissionString)
 //        val manageExternalStoragePermission = manageExternalStoragePermissionResult == PackageManager.PERMISSION_GRANTED
