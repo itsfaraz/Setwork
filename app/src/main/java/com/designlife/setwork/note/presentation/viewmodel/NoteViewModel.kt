@@ -98,7 +98,7 @@ class NoteViewModel(
             },
             coverImage = ImageConverter.getBitMapFromByteArray(note.coverImage),
         )
-        delay(200)
+        delay(500)
         _state.value = _state.value.copy(
             isLoading = false
         )

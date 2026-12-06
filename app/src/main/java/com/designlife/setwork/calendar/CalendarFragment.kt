@@ -159,7 +159,6 @@ class CalendarFragment : Fragment() {
                         verticalArrangement = Arrangement.Top,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-
                         CalendarHeaderComponent(
                             today = Date(System.currentTimeMillis()),
                             viewType = ViewType.CALENDAR,

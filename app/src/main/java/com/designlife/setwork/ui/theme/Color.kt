@@ -28,8 +28,12 @@ val LightPrimaryDark = Color(0xFF1A1B1B)
 val LightCustomGrey = Color(0xFFD9D9D9)
 val LightComponent = Color(0xFF0D2373)
 val LightUIComponent = Color(0xFFF3F3F3)
-val DateComponentDark = Color(0xFF131212)
 val DateComponentLight = Color(0xFFD9DCE9)
+val CategoryComponentLight = Color(0xFFDBDEE9)
+val TaskComponentLight = Color(0xFFDBDEE9)
+val NoteComponentLight = Color(0xFFDBDEE9)
+
+
 val DateComponentHighlight= Color(0xFF0D2373)
 
 val LightTypography = Color(0xFF0D2373)
@@ -58,6 +62,10 @@ val DarkUIComponent = Color(0xFF161616)
 val DarkTypography = Color(0xFFFFFFFF)
 val DarkTypographyDim = Color(0xFFFFFFFF)
 val DarkIcon = Color(0xFF000000)
+val DateComponentDark = Color(0xFF131212)
+val CategoryComponentDark = Color(0xFF131212)
+val TaskComponentDark = Color(0xFF131212)
+val NoteComponentDark = Color(0xFF131212)
 
 // Color Variables
 var ButtonPrimary =  mutableStateOf(Color(0xFF0D2373))
@@ -81,6 +89,10 @@ var TypographyColorDim =  mutableStateOf(LightTypographyDim)
 var IconColor =  mutableStateOf(LightIcon)
 var HeaderComponentHome = mutableStateOf(RegularComponent)
 var DateItemColor = mutableStateOf(DateComponentLight)
+val CategoryItemColor = mutableStateOf(CategoryComponentLight)
+val TaskItemColor = mutableStateOf(TaskComponentLight)
+val NoteItemColor = mutableStateOf(NoteComponentLight)
+
 
 
 val ColorPaletteItem1 = Color(0xFFFB9494)
@@ -122,4 +134,7 @@ fun updateSystemColor(isSystemInDarkMode : Boolean){
     TypographyColorDim.value = if (isSystemInDarkMode) DarkTypographyDim else LightTypographyDim
     IconColor.value = if (isSystemInDarkMode) LightIcon else DarkIcon
     DateItemColor.value = if (isSystemInDarkMode) DateComponentDark else DateComponentLight
+    CategoryItemColor.value = if (isSystemInDarkMode) CategoryComponentDark else CategoryComponentLight
+    TaskItemColor.value = if (isSystemInDarkMode) TaskComponentDark else TaskComponentLight
+    NoteItemColor.value = if (isSystemInDarkMode) NoteComponentDark else NoteComponentLight
 }

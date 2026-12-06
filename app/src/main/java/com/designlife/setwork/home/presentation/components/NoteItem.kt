@@ -32,6 +32,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -39,6 +40,8 @@ import coil.request.ImageRequest
 import com.designlife.setwork.common.domain.calendar.IDateGenerator.Companion.getGracefullyTimeFromEpoch
 import com.designlife.setwork.common.domain.entities.Note
 import com.designlife.setwork.common.presentation.components.rippleClickable
+import com.designlife.setwork.ui.theme.ColorPaletteItem10
+import com.designlife.setwork.ui.theme.NoteItemColor
 import com.designlife.setwork.ui.theme.TypographyColor
 import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.setwork.ui.theme.noteItemContentStyle
@@ -46,6 +49,7 @@ import com.designlife.setwork.ui.theme.noteItemContentStyleSize
 import com.designlife.setwork.ui.theme.noteItemTitleStyle
 import com.designlife.setwork.ui.theme.noteItemTitleStyleSize
 import com.designlife.setwork.ui.theme.noteListHeight
+import java.util.Date
 
 @Composable
 fun NoteItem(
@@ -63,7 +67,7 @@ fun NoteItem(
         .then(
             if (!hasCover) {
                 Modifier
-                    .padding(horizontal = 8.dp, vertical = noteListHeight.value)
+                    .padding(horizontal = 2.dp, vertical = noteListHeight.value)
                     .height(198.dp)
                     .shadow(
                         elevation = 7.dp,
@@ -81,12 +85,12 @@ fun NoteItem(
     Card(
         modifier = baseModifier
             .padding(
-                horizontal = if (hasCover) 12.dp else 5.dp,
-                vertical = if (hasCover) 8.dp else 4.dp
+                horizontal = if (hasCover) 10.dp else 4.dp,
+                vertical = if (hasCover) 6.dp else 4.dp
             )
             .clip(shape)
             .rippleClickable { onClick() },
-        backgroundColor = UIComponentBackground.value,
+        backgroundColor = NoteItemColor.value,
         shape = shape,
         elevation = 6.dp
     ) {
@@ -169,7 +173,9 @@ fun NoteItem(
                         textAlign = TextAlign.Center,
                         fontSize = noteItemContentStyleSize.value
                     ),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -229,11 +235,18 @@ private fun EmojiBadge(
                 modifier = Modifier.size(30.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = emoji,
-                    fontSize = 15.sp
+                SilverEmoji(
+                    emoji = emoji,
+                    fontSize = 16.sp
                 )
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun NoteItemPreview(){
+    NoteItem(noteTheme = ColorPaletteItem10, note = Note(noteId = 1, title = "Mushaida", content = "Common mushaida are very common practice to discuss, political problems in the sultan courts", emoji = "😍", categoryId = 1L,coverImage = null,isArchive = false, createdTime = Date(
+        System.currentTimeMillis()), lastModified = Date(System.currentTimeMillis()))) { }
 }

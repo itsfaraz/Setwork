@@ -18,10 +18,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.designlife.setwork.common.utils.camelCase
+import com.designlife.setwork.home.presentation.components.SilverEmoji
 import com.designlife.setwork.ui.theme.ButtonPrimary
+import com.designlife.setwork.ui.theme.CategoryItemColor
+import com.designlife.setwork.ui.theme.ColorPaletteItem10
+import com.designlife.setwork.ui.theme.ColorPaletteItem12
 import com.designlife.setwork.ui.theme.TaskItemLabelColor
 import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.setwork.ui.theme.folderTextStyle
@@ -40,11 +45,11 @@ fun FolderItem(
             .padding(horizontal = 6.dp)
             .wrapContentWidth()
             .height(36.dp)
-            .clip(RoundedCornerShape(100))
+            .clip(RoundedCornerShape(20))
             .rippleClickable { onFolderEvent() }
             .background(
-                color = if (isSelected) ButtonPrimary.value else UIComponentBackground.value,
-                shape = RoundedCornerShape(100)
+                color = if (isSelected) ButtonPrimary.value else CategoryItemColor.value,
+                shape = RoundedCornerShape(20)
             )
             .padding(horizontal = 6.dp),
         horizontalArrangement = Arrangement.Center,
@@ -63,12 +68,12 @@ fun FolderItem(
                 backgroundColor = colorTheme,
                 elevation = 10.dp
             ) {}
-            Text(
-                text = emoji,
+            SilverEmoji(
+                emoji = emoji,
                 fontSize = 12.sp
             )
         }
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = (if (folderName.length > 14) "${
                 folderName.substring(
@@ -82,4 +87,15 @@ fun FolderItem(
             )
         )
     }
+}
+
+@Preview
+@Composable
+fun FolderItemPreview(){
+    FolderItem(
+        folderName = "Business",
+        emoji = "😍",
+        colorTheme = ColorPaletteItem10,
+        isSelected = false,
+    ) { }
 }

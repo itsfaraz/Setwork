@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -39,6 +40,7 @@ import com.designlife.setwork.calendar.data.dto.LocalEvent
 import com.designlife.setwork.calendar.data.static.EventType
 import com.designlife.setwork.common.presentation.components.rippleClickable
 import com.designlife.setwork.ui.theme.ButtonPrimary
+import com.designlife.setwork.ui.theme.LightIcon
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -246,7 +248,7 @@ private fun CalendarEventItem(
                         EventType.NOTE -> { com.designlife.setwork.R.drawable.ic_mini_note }
                         EventType.TASK -> { com.designlife.setwork.R.drawable.ic_mini_check }
                         else -> { com.designlife.setwork.R.drawable.ic_mini_check }
-                    }), contentDescription = "Icon")
+                    }), contentDescription = "Icon", colorFilter = ColorFilter.tint(color = LightIcon))
                 }
 
             }

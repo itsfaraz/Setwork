@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,7 @@ import com.designlife.setwork.archive.presentation.viewmodel.ArchiveViewModelFac
 import com.designlife.setwork.calendar.data.static.EventType
 import com.designlife.setwork.common.utils.NavOptions
 import com.designlife.setwork.common.utils.constants.Constants
+import com.designlife.setwork.ui.theme.PrimaryBackgroundColor
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -63,7 +65,7 @@ class ArchiveFragment : Fragment() {
             setContent {
                 val archiveListState = rememberLazyListState()
                 val localEvents = viewModel.archiveList
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.fillMaxSize().background(color = PrimaryBackgroundColor.value), contentAlignment = Alignment.Center) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         TopPaddingComponent()
                         CommonCustomHeader(

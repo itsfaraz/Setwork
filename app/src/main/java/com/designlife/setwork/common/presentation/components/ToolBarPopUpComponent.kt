@@ -35,6 +35,7 @@ import com.designlife.setwork.ui.theme.ComponentBackground
 import com.designlife.setwork.ui.theme.LightButtonPrimary
 import com.designlife.setwork.ui.theme.NotePopUpItemStyle
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyColorDim
 
 @Composable
 fun ToolBarPopUpComponent(
@@ -112,7 +113,7 @@ fun PopItem(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = itemTitle, style = NotePopUpItemStyle.value.copy(color = TypographyColor.value), textAlign = TextAlign.Start)
+        Text(text = itemTitle, style = NotePopUpItemStyle.value.copy(color = TypographyColorDim.value), textAlign = TextAlign.Start)
         Column(
             modifier = Modifier
                 .size(22.dp),
