@@ -35,8 +35,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -47,17 +49,21 @@ import androidx.compose.ui.unit.sp
 import com.designlife.setwork.BuildConfig
 import com.designlife.setwork.common.presentation.components.rippleClickable
 import com.designlife.setwork.ui.theme.ComponentTransparent
+import com.designlife.setwork.ui.theme.DateComponentHighlight
 import com.designlife.setwork.ui.theme.PrimaryColorHome2
 
 @Composable
-fun AboutScreenComponent(){
+fun AboutScreenComponent(
+    onBackEvent : () -> Unit
+){
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(R.drawable.ic_about_background),
             contentDescription = "Icon About Screen ",
-            contentScale = ContentScale.FillBounds
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().background(color = DateComponentHighlight).alpha(.3F)
         )
-        AboutScreenInteraction {  }
+        AboutScreenInteraction { onBackEvent() }
     }
 }
 
@@ -103,20 +109,32 @@ private fun AboutScreenInteraction(
                 }
             }
             Spacer(modifier = Modifier.width(42.dp))
-            Text(modifier = Modifier.fillMaxWidth(), text = "About Setwork", color = PrimaryColorHome2.value, fontSize = 16.sp,)
+            Text(modifier = Modifier.padding(top = 8.dp).fillMaxWidth(), text = "About Setwork", color = PrimaryColorHome2.value, fontSize = 16.sp,)
         }
         Spacer(modifier = Modifier.height(28.dp))
         Image(
+            painter = painterResource(R.drawable.ic_launcher),
+            contentDescription = "Icon Setwork",
             modifier = Modifier
-            .size(140.dp)
-            .background(color = Color.Transparent)
-            .clip(CircleShape),painter = painterResource(R.drawable.ic_launcher), contentDescription = "Icon Setwork")
+                .size(140.dp)
+                .background(color = Color.Transparent)
+                .clip(CircleShape)
+                .graphicsLayer {
+                    this.rotationX = rotationX
+                    this.rotationY = rotationY
+                    this.cameraDistance = 12f * density
+                }
+        )
         Spacer(modifier = Modifier.height(12.dp))
-        Text(modifier = Modifier.fillMaxWidth(), text = "Setwork", color = PrimaryColorHome2.value, letterSpacing = 12.sp, fontSize = 38.sp, textAlign = TextAlign.Center)
+        Text(modifier = Modifier.fillMaxWidth(), text = "Setwork", color = PrimaryColorHome2.value, letterSpacing = 12.sp, fontSize = 40.sp, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.height(6.dp))
         Text(modifier = Modifier.fillMaxWidth(), text = "Set your work, get it done!", color = PrimaryColorHome2.value, letterSpacing = 2.sp, fontSize = 14.sp,textAlign = TextAlign.Center)
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().graphicsLayer {
+                this.rotationX = rotationX
+                this.rotationY = rotationY
+                this.cameraDistance = 12f * density
+            },
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Bottom
         ) {
@@ -151,7 +169,7 @@ private fun AboutScreenInteraction(
                         subtitle = "An Orange Labs Product",
                         componentWidth = .5F,
                         iconColor = Color.Green
-                    ) { }
+                    )
                     VerticalDivider(modifier = Modifier.height(42.dp), color = PrimaryColorHome2.value)
                     Spacer(modifier = Modifier.width(6.dp))
                     AboutMacroText(
@@ -160,12 +178,11 @@ private fun AboutScreenInteraction(
                         subtitle = "",
                         componentWidth = 1F,
                         iconColor = PrimaryColorHome2.value
-                    ) {}
+                    )
                 }
 
             }
-            Spacer(modifier = Modifier.height(28.dp))
-
+            Spacer(modifier = Modifier.height(108.dp))
         }
     }
 }
@@ -177,13 +194,12 @@ fun AboutMacroText(
     subtitle  : String,
     iconColor : Color,
     componentWidth : Float,
-    onClickEvent: () -> Unit,
 ){
     Row(
         modifier = Modifier
             .fillMaxWidth(componentWidth)
             .wrapContentHeight()
-            .clickable(enabled = true, onClick = { onClickEvent() }),
+            ,
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -206,7 +222,7 @@ fun AboutMacroText(
 @Preview
 @Composable
 fun AboutScreenComponentPreview(){
-    AboutScreenComponent()
+    AboutScreenComponent(){}
 }
 
 

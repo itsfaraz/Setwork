@@ -114,6 +114,7 @@ import com.designlife.setwork.common.domain.repositories.TodoRepository
 import com.designlife.setwork.common.presentation.components.TopPaddingComponent
 import com.designlife.setwork.common.presentation.components.appBackground
 import com.designlife.justdo_provider.SetworkProvider
+import com.designlife.setwork.settings.presentation.components.AboutScreenComponent
 import kotlinx.coroutines.Job
 import org.koin.android.ext.android.inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -419,7 +420,7 @@ class HomeFragment : Fragment(), TaskListener {
 
                             ) {
                                 TopPaddingComponent()
-                                AnimatedVisibility(visible = viewType != ViewType.SETTING) {
+                                AnimatedVisibility(visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT) {
                                     HeaderComponent(
                                         notificationCount = 121,
                                         onEventClick = {
@@ -452,7 +453,7 @@ class HomeFragment : Fragment(), TaskListener {
                                         }
                                     )
                                 }
-                                AnimatedVisibility(visible = viewType != ViewType.SETTING) {
+                                AnimatedVisibility(visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT) {
                                     Spacer(modifier = Modifier.height(if (searchToggle) 20.dp else 0.dp))
                                 }
                                 AnimatedVisibility(visible = searchToggle) {
@@ -510,10 +511,10 @@ class HomeFragment : Fragment(), TaskListener {
                                         selectedIndex = selectedIndex
                                     )
                                 }
-                                AnimatedVisibility(visible = viewType != ViewType.SETTING) {
+                                AnimatedVisibility(visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT) {
                                     Spacer(modifier = Modifier.height(20.dp))
                                 }
-                                AnimatedVisibility(visible = viewType != ViewType.SETTING) {
+                                AnimatedVisibility(visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT) {
                                     CategoryComponent(
                                         viewType = viewType,
                                         categoryList = categoryList,
@@ -526,12 +527,10 @@ class HomeFragment : Fragment(), TaskListener {
                                         )
                                     }
                                 }
-                                AnimatedVisibility(visible = viewType != ViewType.SETTING) {
+                                AnimatedVisibility(visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT) {
                                     Spacer(modifier = Modifier.height(20.dp))
                                 }
-                                AnimatedVisibility(
-                                    visible = viewType == ViewType.TASK,
-                                ) {
+                                AnimatedVisibility(visible = viewType == ViewType.TASK) {
                                     TodoItemList(
                                         listState = todoListState,
                                         todoList = todoList,
@@ -682,8 +681,20 @@ class HomeFragment : Fragment(), TaskListener {
                                         },
                                         onBackupSettingItemClick = {
                                             settingViewModel.onEvent(SettingEvents.OnLoaderToggle(true))
+                                        },
+                                        onAboutSettingItemClick = {
+                                           viewModel.onEvent(HomeEvents.OnViewChange(ViewType.ABOUT))
                                         }
                                     )
+                                }
+                                AnimatedVisibility(
+                                    visible = viewType == ViewType.ABOUT,
+                                    enter = slideInVertically() + expandVertically(expandFrom = Alignment.Bottom),
+                                    exit = slideOutVertically() + shrinkVertically(shrinkTowards = Alignment.Bottom)
+                                ) {
+                                    AboutScreenComponent {
+                                        viewModel.onEvent(HomeEvents.OnViewChange(ViewType.SETTING))
+                                    }
                                 }
                             }
                             if (sheetVisibility) {
@@ -710,17 +721,23 @@ class HomeFragment : Fragment(), TaskListener {
                                 }
                             }
                         }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(WindowInsets.navigationBars.asPaddingValues()),
-                            contentAlignment = Alignment.BottomEnd
+                        AnimatedVisibility(
+                            visible = viewType != ViewType.ABOUT,
+                            enter = slideInVertically() + expandVertically(expandFrom = Alignment.Bottom),
+                            exit = slideOutVertically() + shrinkVertically(shrinkTowards = Alignment.Bottom)
                         ) {
-                            BottomNavigationBar(
-                                items = navigationItems,
-                                selectedScreen = viewType
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(WindowInsets.navigationBars.asPaddingValues()),
+                                contentAlignment = Alignment.BottomEnd
                             ) {
-                                swipeActionEvent(it)
+                                BottomNavigationBar(
+                                    items = navigationItems,
+                                    selectedScreen = viewType
+                                ) {
+                                    swipeActionEvent(it)
+                                }
                             }
                         }
                         if (viewModel.progressBarVisibility.value) {
@@ -766,7 +783,7 @@ class HomeFragment : Fragment(), TaskListener {
                             }
                         }
                         AnimatedVisibility(
-                            visible = viewType != ViewType.SETTING,
+                            visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT,
                             enter = scaleIn(),
                             exit = scaleOut()
                         ) {

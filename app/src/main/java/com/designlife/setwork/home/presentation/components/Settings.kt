@@ -2,20 +2,27 @@ package com.designlife.setwork.home.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.input.pointer.pointerInput
@@ -48,7 +55,8 @@ fun Settings(
     onFeedbackEvent: () -> Unit,
     onSoftwareUpdateEvent: () -> Unit,
     onGeneralSettingItemClick: () -> Unit,
-    onBackupSettingItemClick: () -> Unit
+    onBackupSettingItemClick: () -> Unit,
+    onAboutSettingItemClick: () -> Unit
 ) {
     val versionName by remember {
         mutableStateOf(BuildConfig.VERSION_NAME)
@@ -191,12 +199,41 @@ fun Settings(
                 }
 
                 item {
-                    Spacer(modifier = Modifier.height(20.dp))
-                    SettingHeader(headerTitle = "VERSION $versionName")
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Row(modifier = Modifier.wrapContentSize().onMultiTap(requiredTaps = 3){
+                        onAboutSettingItemClick()
+                    }) {
+                        Spacer(modifier = Modifier.height(20.dp))
+                        SettingHeader(headerTitle = "VERSION $versionName")
+                        Spacer(modifier = Modifier.height(32.dp))
+                    }
                 }
             }
         }
+    }
+}
+
+
+fun Modifier.onMultiTap(
+    requiredTaps: Int = 4,
+    timeoutMillis: Long = 500L,
+    onTriggered: () -> Unit
+): Modifier = composed {
+    var tapCount by remember { mutableIntStateOf(0) }
+    var lastTapTime by remember { mutableLongStateOf(0L) }
+
+    this.pointerInput(requiredTaps, timeoutMillis) {
+        detectTapGestures (
+            onTap = {
+                val now = System.currentTimeMillis()
+                tapCount = if (now - lastTapTime <= timeoutMillis) tapCount + 1 else 1
+                lastTapTime = now
+
+                if (tapCount >= requiredTaps) {
+                    tapCount = 0
+                    onTriggered()
+                }
+            }
+        )
     }
 }
 

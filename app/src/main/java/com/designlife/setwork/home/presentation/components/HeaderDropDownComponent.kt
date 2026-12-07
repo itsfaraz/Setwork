@@ -35,5 +35,6 @@ fun getViewTypeText(viewType: ViewType, typeList: List<String>): String {
         ViewType.SETTING -> typeList[3]
         ViewType.CALENDAR -> typeList[4]
         ViewType.UNKNOWN -> typeList[0]
+        ViewType.ABOUT -> typeList[0]
     }
 }

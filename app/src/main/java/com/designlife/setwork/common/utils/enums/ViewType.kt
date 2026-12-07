@@ -6,5 +6,6 @@ enum class ViewType {
     DECK,
     SETTING,
     CALENDAR,
-    UNKNOWN
+    UNKNOWN,
+    ABOUT
 }
