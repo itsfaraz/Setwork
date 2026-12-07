@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyListState
@@ -73,7 +74,6 @@ import com.designlife.setwork.common.utils.getFormattedTimestamp
 import com.designlife.setwork.home.domain.usecase.LoadIntialDatesUseCase
 import com.designlife.setwork.home.domain.usecase.LoadNextDatesSetUseCase
 import com.designlife.setwork.home.domain.usecase.LoadPreviousDatesSetUseCase
-import com.designlife.setwork.home.presentation.components.BottomNavigationBar
 import com.designlife.setwork.home.presentation.components.CategoryComponent
 import com.designlife.setwork.home.presentation.components.DateComponent
 import com.designlife.setwork.home.presentation.components.DeckItemList
@@ -114,6 +114,8 @@ import com.designlife.setwork.common.domain.repositories.TodoRepository
 import com.designlife.setwork.common.presentation.components.TopPaddingComponent
 import com.designlife.setwork.common.presentation.components.appBackground
 import com.designlife.justdo_provider.SetworkProvider
+import com.designlife.setwork.home.presentation.components.CurvedFloatingNavBar
+import com.designlife.setwork.home.presentation.enums.NavTab
 import com.designlife.setwork.settings.presentation.components.AboutScreenComponent
 import kotlinx.coroutines.Job
 import org.koin.android.ext.android.inject
@@ -377,6 +379,7 @@ class HomeFragment : Fragment(), TaskListener {
                 noteListIE = viewModel.noteList
                 deckListIE = viewModel.deckList
                 categoryListIE = viewModel.categoryList.value
+                val selectedTab = viewModel.selectedTab.value
                 LaunchedEffect(viewModel.isLoaded.value) {
                     try {
                         initialSlide()
@@ -727,18 +730,27 @@ class HomeFragment : Fragment(), TaskListener {
                             exit = slideOutVertically() + shrinkVertically(shrinkTowards = Alignment.Bottom)
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(WindowInsets.navigationBars.asPaddingValues()),
-                                contentAlignment = Alignment.BottomEnd
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.BottomCenter
                             ) {
-                                BottomNavigationBar(
-                                    items = navigationItems,
-                                    selectedScreen = viewType
-                                ) {
-                                    swipeActionEvent(it)
-                                }
+                                CurvedFloatingNavBar(
+                                    selectedTab = selectedTab,
+                                    onTabSelected = {
+                                        viewModel.onEvent(HomeEvents.OnNavigationEvent(it))
+                                        if (selectedTab == NavTab.SETTINGS){
+                                            swipeActionEvent(ViewType.SETTING)
+                                        }
+                                        if (selectedTab == NavTab.HOME){
+                                            swipeActionEvent(ViewType.TASK)
+                                        }
+                                    },
+                                    onAddClick = { navigateByView(viewType) },
+                                    modifier = Modifier
+                                        .align(Alignment.BottomCenter)
+                                        .navigationBarsPadding()
+                                )
                             }
+
                         }
                         if (viewModel.progressBarVisibility.value) {
                             ProgressBar()
@@ -780,27 +792,6 @@ class HomeFragment : Fragment(), TaskListener {
                                 ) {
                                     CustomLoaderComponent(loaderData = loaderStatus)
                                 }
-                            }
-                        }
-                        AnimatedVisibility(
-                            visible = viewType != ViewType.SETTING && viewType != ViewType.ABOUT,
-                            enter = scaleIn(),
-                            exit = scaleOut()
-                        ) {
-                            androidx.compose.material.FloatingActionButton(
-                                modifier = Modifier
-                                    .padding(bottom = 115.dp, end = 20.dp)
-                                    .wrapContentSize(),
-                                onClick = {
-                                    navigateByView(viewType)
-                                },
-                                backgroundColor = ButtonPrimary.value
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    contentDescription = "FAB",
-                                    tint = PrimaryColorHome2.value
-                                )
                             }
                         }
                     }

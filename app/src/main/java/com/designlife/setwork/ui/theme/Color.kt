@@ -32,7 +32,7 @@ val DateComponentLight = Color(0xFFD9DCE9)
 val CategoryComponentLight = Color(0xFFDBDEE9)
 val TaskComponentLight = Color(0xFFDBDEE9)
 val NoteComponentLight = Color(0xFFDBDEE9)
-
+val NavigationComponentLight = Color(0xFFDBDEE9)
 val ComponentTransparent = Color(0x43E4EEF3)
 
 
@@ -68,6 +68,7 @@ val DateComponentDark = Color(0xFF131212)
 val CategoryComponentDark = Color(0xFF131212)
 val TaskComponentDark = Color(0xFF131212)
 val NoteComponentDark = Color(0xFF131212)
+val NavigationComponentDark = Color(0xFF131212)
 
 // Color Variables
 var ButtonPrimary =  mutableStateOf(Color(0xFF0D2373))
@@ -95,7 +96,14 @@ val CategoryItemColor = mutableStateOf(CategoryComponentLight)
 val TaskItemColor = mutableStateOf(TaskComponentLight)
 val NoteItemColor = mutableStateOf(NoteComponentLight)
 
+var NavigationComponent = mutableStateOf(NavigationComponentLight)
 
+val NavigationActiveBlue = Color(0xFF2B52E3)
+val NavigationInactiveGray = Color(0xFF8C92A4)
+val NavigationBarGradientStart = Color(0xFFE9ECFF)
+val NavigationBarGradientEnd = Color(0xFFD6DCFF)
+val NavigationTopHighlightColor = Color.White.copy(alpha = 0.75f)
+val NavigationPlusHaloColor = Color(0xFF7D9BFF).copy(alpha = 0.35f)
 
 val ColorPaletteItem1 = Color(0xFFFB9494)
 val ColorPaletteItem2 = Color(0xFF5779F4)
@@ -139,4 +147,5 @@ fun updateSystemColor(isSystemInDarkMode : Boolean){
     CategoryItemColor.value = if (isSystemInDarkMode) CategoryComponentDark else CategoryComponentLight
     TaskItemColor.value = if (isSystemInDarkMode) TaskComponentDark else TaskComponentLight
     NoteItemColor.value = if (isSystemInDarkMode) NoteComponentDark else NoteComponentLight
+    NavigationComponent.value = if (isSystemInDarkMode) NavigationComponentDark else NavigationComponentLight
 }

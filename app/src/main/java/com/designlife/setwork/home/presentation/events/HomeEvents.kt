@@ -1,6 +1,7 @@
 package com.designlife.setwork.home.presentation.events
 
 import com.designlife.setwork.common.utils.enums.ViewType
+import com.designlife.setwork.home.presentation.enums.NavTab
 import java.util.Date
 
 sealed class HomeEvents{
@@ -16,4 +17,6 @@ sealed class HomeEvents{
     object OnRefreshInitialDates : HomeEvents()
     object OnClearSearch : HomeEvents()
     data class OnImportEvent(val data : String) : HomeEvents()
+    data class OnNavigationEvent(val tab : NavTab) : HomeEvents()
+
 }

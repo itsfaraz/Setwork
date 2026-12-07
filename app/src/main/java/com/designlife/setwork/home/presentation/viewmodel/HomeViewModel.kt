@@ -29,6 +29,7 @@ import com.designlife.setwork.home.presentation.events.HomeEvents
 import com.designlife.setwork.ui.theme.TaskItemLabelColor
 import com.designlife.justdo_provider.SetworkProvider
 import com.designlife.justdo_provider.data.ProviderTask
+import com.designlife.setwork.home.presentation.enums.NavTab
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.firstOrNull
@@ -115,6 +116,9 @@ class HomeViewModel(
     private var _isLoaded : MutableState<Boolean> = mutableStateOf(false)
     val isLoaded  = _isLoaded
 
+    private var _selectedTab : MutableState<NavTab> = mutableStateOf(NavTab.UNKNOWN)
+    val selectedTab = _selectedTab
+
     init {
         viewModelScope.launch(Dispatchers.IO) {
             dateGenerator.getDateList().collect{
@@ -194,6 +198,9 @@ class HomeViewModel(
 
             is HomeEvents.OnImportEvent -> {
 
+            }
+            is HomeEvents.OnNavigationEvent -> {
+                _selectedTab.value = event.tab
             }
         }
     }
