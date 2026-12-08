@@ -42,6 +42,7 @@ import com.designlife.setwork.ui.theme.ComponentBackground
 import com.designlife.setwork.ui.theme.IconColor
 import com.designlife.setwork.ui.theme.Shapes
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyHeader
 import com.designlife.setwork.ui.theme.cutBottomRoundedCorners
 import com.designlife.setwork.ui.theme.headerStyle
 import kotlinx.coroutines.delay
@@ -130,7 +131,7 @@ fun CommonCustomHeader(
                             13
                         )
                     } .." else headerTitle,
-                    style = headerStyle.value.copy(color = TypographyColor.value)
+                    style = headerStyle.value.copy(color = TypographyHeader.value)
                 )
 
             }

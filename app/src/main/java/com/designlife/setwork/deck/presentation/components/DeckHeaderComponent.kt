@@ -52,6 +52,7 @@ import com.designlife.setwork.ui.theme.IconColor
 import com.designlife.setwork.ui.theme.Shapes
 import com.designlife.setwork.ui.theme.TaskItemLabelColor
 import com.designlife.setwork.ui.theme.TypographyColor
+import com.designlife.setwork.ui.theme.TypographyHeader
 import com.designlife.setwork.ui.theme.cutBottomRoundedCorners
 import com.designlife.setwork.ui.theme.headerStyle
 import kotlinx.coroutines.delay
@@ -168,7 +169,7 @@ private fun TitleInput(
             value = title,
             onValueChange = onTitleChange,
             singleLine = true,
-            textStyle = headerStyle.value.copy(color = TypographyColor.value),
+            textStyle = headerStyle.value.copy(color = TypographyHeader.value),
             cursorBrush = SolidColor(ButtonPrimary.value)
         ) { innerField ->
             if (originalTitle.isEmpty()) {

@@ -1,5 +1,6 @@
 package com.designlife.setwork.ui.theme
 
+import androidx.compose.material.Typography
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 
@@ -38,6 +39,8 @@ val ComponentLight = Color(0xFFDBDEE9)
 
 val DateComponentHighlight= Color(0xFF0D2373)
 
+val HeaderLightTypography = Color(0xFFDBDEE9)
+
 val LightTypography = Color(0xFF0D2373)
 val LightTypographyPrimary = Color(0xFFD7D7D7)
 
@@ -68,6 +71,7 @@ val DarkCustomGrey = Color(0xFFD9D9D9)
 val DarkComponent = Color(0xFF000000)
 val DarkUIComponent = Color(0xFF161616)
 val DarkTypography = Color(0xFFFFFFFF)
+val HeaderDarkTypography =  Color(0xFF131212)
 val DarkTypographyDim = Color(0xFFFFFFFF)
 val DarkIcon = Color(0xFF000000)
 val DateComponentDark = Color(0xFF131212)
@@ -105,6 +109,8 @@ val NoteItemColor = mutableStateOf(NoteComponentLight)
 
 val NavigationComponent = mutableStateOf(NavigationBarGradientStartLight)
 val UIComponent = mutableStateOf(ComponentLight)
+
+val TypographyHeader = mutableStateOf(HeaderLightTypography)
 
 val ColorPaletteItem1 = Color(0xFFFB9494)
 val ColorPaletteItem2 = Color(0xFF5779F4)
@@ -150,4 +156,5 @@ fun updateSystemColor(isSystemInDarkMode : Boolean){
     NoteItemColor.value = if (isSystemInDarkMode) NoteComponentDark else NoteComponentLight
     NavigationComponent.value = if (isSystemInDarkMode) NavigationComponentStartDark else NavigationBarGradientStartLight
     UIComponent.value = if (isSystemInDarkMode) ComponentDark else ComponentLight
+    TypographyHeader.value = if (isSystemInDarkMode) HeaderLightTypography else HeaderDarkTypography
 }
