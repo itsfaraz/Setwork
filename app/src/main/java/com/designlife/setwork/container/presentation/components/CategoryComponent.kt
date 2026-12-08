@@ -21,8 +21,6 @@ import com.designlife.setwork.common.domain.entities.Category
 import com.designlife.setwork.common.domain.enums.CategoryState
 import com.designlife.setwork.common.utils.camelCase
 import com.designlife.setwork.ui.theme.ButtonPrimary
-import com.designlife.setwork.ui.theme.PrimaryBackgroundColor
-import com.designlife.setwork.ui.theme.TaskItemLabelColor
 
 @Composable
 fun CategoryComponent(

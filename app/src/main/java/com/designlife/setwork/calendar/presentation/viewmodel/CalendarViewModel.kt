@@ -14,9 +14,6 @@ import com.designlife.setwork.calendar.presentation.events.CalendarEvents
 import com.designlife.setwork.common.domain.calendar.DateGenerator
 import com.designlife.setwork.common.domain.calendar.IDateGenerator
 import com.designlife.setwork.common.domain.entities.Category
-import com.designlife.setwork.common.domain.entities.Deck
-import com.designlife.setwork.common.domain.entities.Note
-import com.designlife.setwork.common.domain.entities.Todo
 import com.designlife.setwork.common.domain.repositories.CategoryRepository
 import com.designlife.setwork.common.domain.repositories.DeckRepository
 import com.designlife.setwork.common.domain.repositories.NoteRepository
@@ -28,7 +25,6 @@ import com.designlife.setwork.ui.theme.TaskItemLabelColor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import java.util.Calendar
 import java.util.Date
 
 class CalendarViewModel(

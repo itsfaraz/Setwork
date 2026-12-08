@@ -63,7 +63,7 @@ fun FolderItem(
         ) {
             Card(
                 modifier = Modifier
-                    .size(16.dp),
+                    .size(18.dp),
                 shape = RoundedCornerShape(100),
                 backgroundColor = colorTheme,
                 elevation = 10.dp

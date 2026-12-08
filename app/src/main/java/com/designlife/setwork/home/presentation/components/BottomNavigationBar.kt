@@ -1,6 +1,5 @@
 package com.designlife.setwork.home.presentation.components
 
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,10 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -31,11 +28,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.designlife.setwork.home.presentation.enums.NavTab
 import com.designlife.setwork.ui.theme.NavigationActiveBlue
-import com.designlife.setwork.ui.theme.NavigationBarGradientEnd
-import com.designlife.setwork.ui.theme.NavigationBarGradientStart
+import com.designlife.setwork.ui.theme.NavigationComponent
 import com.designlife.setwork.ui.theme.NavigationInactiveGray
 import com.designlife.setwork.ui.theme.NavigationPlusHaloColor
-import com.designlife.setwork.ui.theme.NavigationTopHighlightColor
 
 
 /**
@@ -81,7 +76,7 @@ fun CurvedFloatingNavBar(
     onTabSelected: (NavTab) -> Unit,
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
-    barHeight: Dp = 76.dp,
+    barHeight: Dp = 66.dp,
     archHeight: Dp = 18.dp,
     plusButtonSize: Dp = 56.dp
 ) {
@@ -106,21 +101,21 @@ fun CurvedFloatingNavBar(
                 .background(
                     brush = Brush.horizontalGradient(
                         colors = listOf(
-                            NavigationBarGradientStart.copy(alpha = 0.92f),
-                            NavigationBarGradientEnd.copy(alpha = 0.94f)
+                            NavigationComponent.value.copy(alpha = 0.92f),
+                            NavigationComponent.value.copy(alpha = 0.94f)
                         )
                     )
                 )
                 .border(
                     width = 1.dp,
-                    color = NavigationTopHighlightColor,
+                    color = NavigationComponent.value,
                     shape = barShape
                 )
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 36.dp),
+                    .padding(vertical = 8.dp,horizontal = 36.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -183,7 +178,7 @@ fun CurvedFloatingNavBar(
                 )
                 .border(
                     width = 1.5.dp,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = NavigationComponent.value,
                     shape = CircleShape
                 )
                 .clickable(onClick = onAddClick),

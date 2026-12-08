@@ -23,7 +23,7 @@ fun SelectedHeaderTitle(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start
     ) {
-        Text(text = getViewTypeText(viewType, typeList), color = if (isCalendarHeader) TypographyColorPrimary.value else TypographyColor.value)
+        Text(text = getViewTypeText(viewType, typeList), color = TypographyColor.value)
     }
 }
 

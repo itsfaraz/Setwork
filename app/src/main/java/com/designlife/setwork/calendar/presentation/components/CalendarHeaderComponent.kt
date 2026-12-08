@@ -44,9 +44,11 @@ import com.designlife.setwork.common.utils.enums.ViewType
 import com.designlife.setwork.home.presentation.components.SelectedHeaderTitle
 import com.designlife.setwork.ui.theme.ButtonPrimary
 import com.designlife.setwork.ui.theme.ComponentBackground
+import com.designlife.setwork.ui.theme.IconColor
 import com.designlife.setwork.ui.theme.Shapes
 import com.designlife.setwork.ui.theme.TypographyColor
 import com.designlife.setwork.ui.theme.TypographyColorPrimary
+import com.designlife.setwork.ui.theme.UIComponent
 import com.designlife.setwork.ui.theme.cutBottomRoundedCorners
 import com.designlife.setwork.ui.theme.fontFamily
 import java.text.SimpleDateFormat
@@ -76,7 +78,7 @@ fun CalendarHeaderComponent(
             .fillMaxWidth()
             .wrapContentHeight()
             .clip(Shapes.cutBottomRoundedCorners(12.dp))
-            .background(ComponentBackground.value),
+            .background(UIComponent.value),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -105,7 +107,7 @@ fun CalendarHeaderComponent(
                     IconButton(modifier = Modifier.wrapContentSize().clip(CircleShape), onClick = {
                         onTodayEvent()
                     }) {
-                        Icon(modifier = Modifier.size(22.dp), painter = painterResource(R.drawable.ic_today), contentDescription = "App Icon", tint = TypographyColorPrimary.value)
+                        Icon(modifier = Modifier.size(22.dp), painter = painterResource(R.drawable.ic_today), contentDescription = "App Icon", tint = IconColor.value)
                     }
                 }
             }
@@ -127,7 +129,7 @@ fun CalendarHeaderComponent(
             androidx.compose.material.Text(text = buildAnnotatedString {
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColorPrimary.value,
+                        color = TypographyColor.value,
                         fontSize = 10.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Light
@@ -138,7 +140,7 @@ fun CalendarHeaderComponent(
 
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColorPrimary.value,
+                        color = TypographyColor.value,
                         fontSize = 12.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Bold
@@ -149,7 +151,7 @@ fun CalendarHeaderComponent(
 
                 withStyle(
                     style = SpanStyle(
-                        color = TypographyColorPrimary.value,
+                        color = TypographyColor.value,
                         fontSize = 10.sp,
                         fontFamily = fontFamily,
                         fontWeight = FontWeight.Bold

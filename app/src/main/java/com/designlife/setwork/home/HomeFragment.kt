@@ -737,10 +737,10 @@ class HomeFragment : Fragment(), TaskListener {
                                     selectedTab = selectedTab,
                                     onTabSelected = {
                                         viewModel.onEvent(HomeEvents.OnNavigationEvent(it))
-                                        if (selectedTab == NavTab.SETTINGS){
+                                        if (it == NavTab.SETTINGS){
                                             swipeActionEvent(ViewType.SETTING)
                                         }
-                                        if (selectedTab == NavTab.HOME){
+                                        if (it == NavTab.HOME){
                                             swipeActionEvent(ViewType.TASK)
                                         }
                                     },
