@@ -10,6 +10,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.DatePicker
 import androidx.activity.addCallback
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -55,6 +56,7 @@ import com.designlife.setwork.ui.theme.UIComponentBackground
 import com.designlife.justdo_provider.SetworkProvider
 import com.designlife.orchestrator.NotificationScheduler
 import com.designlife.orchestrator.SchedulingEngine
+import com.designlife.setwork.task.presentation.events.TaskEvents
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -135,8 +137,8 @@ class NoteFragment : Fragment(), SetworkOLLM.SetworkMessage {
                         )
                         AnimatedVisibility(state.reminderEnabled) {
                             NoteReminderComponent(
-                                dateText = IDateGenerator.getGracefullyDateFromDate(Date()),
-                                timeText = IDateGenerator.getGracefullyTimeFromEpoch(System.currentTimeMillis()),
+                                dateText = IDateGenerator.getGracefullyDateFromDate(Date(state.reminderCalendar?.timeInMillis ?: System.currentTimeMillis())),
+                                timeText = IDateGenerator.getGracefullyTimeFromEpoch(state.reminderCalendar?.timeInMillis ?: System.currentTimeMillis()),
                                 onDateChange = {
                                     DatePickerDialog(
                                         context,
