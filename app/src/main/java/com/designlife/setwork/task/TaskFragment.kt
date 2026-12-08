@@ -12,13 +12,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.DatePicker
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +61,7 @@ import com.designlife.setwork.ui.theme.PrimaryBackgroundColor
 import com.designlife.justdo_provider.SetworkProvider
 import com.designlife.orchestrator.NotificationScheduler
 import com.designlife.orchestrator.SchedulingEngine
+import com.designlife.setwork.task.presentation.components.MarkDoneComponent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -131,17 +135,18 @@ class TaskFragment : Fragment() {
                 val selectedRepeatMode = if (shareViewModel.repeatList.value.isEmpty()) shareViewModel.unloadedRepeatMode else shareViewModel.repeatList.value[shareViewModel.selectedRepeatIndex.value]
                 val progressBar = viewmodel.progressBar.value
                 val deletePopupState = viewmodel.deleteTaskPopup.value
+                val isCompleted = viewmodel.isCompleted.value
 
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .alpha(if (progressBar) .4F else 1F)
                 ) {
-                    Box {
+                    Box(modifier = Modifier.fillMaxSize().background(color = PrimaryBackgroundColor.value)) {
                         Column(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .background(color = PrimaryBackgroundColor.value),
+                                .fillMaxWidth()
+                                .wrapContentHeight(),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Top
                         ) {
@@ -279,6 +284,20 @@ class TaskFragment : Fragment() {
                                         }
                                     }
                                 }
+                            }
+                        }
+                        AnimatedVisibility(visible = !isCompleted && isOverview) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Bottom
+                            ) {
+                                MarkDoneComponent {
+                                    viewmodel.onEvent(TaskEvents.MarkTaskDone(todoId = taskId))
+                                    findNavController().navigateUp()
+                                }
+                                Spacer(modifier = Modifier.height(80.dp))
                             }
                         }
                     }
